@@ -25,8 +25,17 @@ class UserController{
 
         try{
 
+            // Aceita tanto /users/dashboard?id=1 quanto body { id: 1 }
+            const id = req.query.id || req.body.id;
+
+            if(!id){
+                return res.status(400).json({
+                    erro: "ID do usuário é obrigatório."
+                });
+            }
+
             const dados =
-            await userService.dashboard(req.query.id);
+            await userService.dashboard(id);
 
             res.json(dados);
 
